@@ -9,6 +9,41 @@ En els dos casos, recomano treure el projecte d'Angular de la solució de Visual
 ![ConfigEntornTreball01](images/ConfigEntornTreball01.png)
 
 
+## Evitar la creació dels tests (opcional)
+
+Per evitar la creació d'un testa cada vegada que es crea un component d'Angular es pot modificar el fitxer angular.json afegint el següent:
+
+```json
+  "projects": {
+    "AngularApp": {
+      "projectType": "application",
+      "schematics": {
+        // ...        
+        "@schematics/angular:component": {
+          "skipTests": true
+        },
+        "@schematics/angular:class": {
+          "skipTests": true
+        },
+        "@schematics/angular:directive": {
+          "skipTests": true
+        },
+        "@schematics/angular:guard": {
+          "skipTests": true
+        },
+        "@schematics/angular:module": {
+          "skipTests": true
+        },
+        "@schematics/angular:pipe": {
+          "skipTests": true
+        },
+        "@schematics/angular:service": {
+          "skipTests": true
+        }
+       // ...
+```
+
+
 ## Executar la Web Api des del terminal
 
 Obre un terminal dins el projecte de la Web Api i executa una de les següents comandes:
